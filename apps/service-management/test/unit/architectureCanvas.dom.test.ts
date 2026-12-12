@@ -17,6 +17,8 @@
  * clicks) and the state the module mutates through `withPersist`.
  */
 
+import * as architectureModel from '@jumentix/designer-core/model/architecture.js';
+import * as architectureValidation from '@jumentix/designer-core/validation/architectureValidation.js';
 import {
   architectureLinkGeometry,
   architectureLinkLabel,
@@ -28,20 +30,15 @@ import {
  * the defensive branches of the canvas can be driven with states the model
  * normaliser itself never produces: an architecture with no services, links or
  * domain ids that point at nothing, and validator issues of every shape.
+ *
+ * `jest.mock` + `jest.requireActual` cannot do this under Bun: `requireActual`
+ * is not a function (JUM-583), and the hoisted factory throws between tests.
+ * `spyOn` replaces the live ESM export the canvas already imported.
  */
-jest.mock('@jumentix/designer-core/model/architecture.js', () => {
-  const actual = jest.requireActual('@jumentix/designer-core/model/architecture.js');
-  return { ...actual, normalizeArchitectureInput: jest.fn(actual.normalizeArchitectureInput) };
-});
-jest.mock('@jumentix/designer-core/validation/architectureValidation.js', () => {
-  const actual = jest.requireActual('@jumentix/designer-core/validation/architectureValidation.js');
-  return { ...actual, collectArchitectureIssues: jest.fn(actual.collectArchitectureIssues) };
-});
-
-const architectureModelMock: any = jest.requireMock('@jumentix/designer-core/model/architecture.js');
-const architectureModelActual: any = jest.requireActual('@jumentix/designer-core/model/architecture.js');
-const validationMock: any = jest.requireMock('@jumentix/designer-core/validation/architectureValidation.js');
-const validationActual: any = jest.requireActual('@jumentix/designer-core/validation/architectureValidation.js');
+const realNormalizeArchitectureInput = architectureModel.normalizeArchitectureInput;
+const realCollectArchitectureIssues = architectureValidation.collectArchitectureIssues;
+const normalizeArchitectureInput = jest.spyOn(architectureModel, 'normalizeArchitectureInput');
+const collectArchitectureIssues = jest.spyOn(architectureValidation, 'collectArchitectureIssues');
 
 describe('architectureLinkLabel — unknown service ids', () => {
   it('falls back to the raw id when a link end has no matching service', () => {
@@ -862,10 +859,8 @@ function withBrowser(): any {
     (globalThis as any).document = saved.document;
     (globalThis as any).window = saved.window;
     (globalThis as any).localStorage = saved.localStorage;
-    architectureModelMock.normalizeArchitectureInput
-      .mockImplementation(architectureModelActual.normalizeArchitectureInput);
-    validationMock.collectArchitectureIssues
-      .mockImplementation(validationActual.collectArchitectureIssues);
+    normalizeArchitectureInput.mockImplementation(realNormalizeArchitectureInput);
+    collectArchitectureIssues.mockImplementation(realCollectArchitectureIssues);
   });
 
   return ctx;
@@ -1238,7 +1233,7 @@ describe('createArchitectureCanvas — onboarding chrome', () => {
     const busy = mount();
     addService(busy.dom, 'Payments API');
     const [core, payments] = busy.state.architecture.services;
-    busy.state.architecture = architectureModelActual.addArchitectureLink(
+    busy.state.architecture = architectureModel.addArchitectureLink(
       busy.state.architecture,
       { from: core.id, to: payments.id, protocol: 'rest' },
       busy.state.domains
@@ -1744,7 +1739,7 @@ describe('createArchitectureCanvas — links on the canvas and in the list', () 
     addService(mounted.dom, 'Notifications');
     const { services } = mounted.state.architecture;
     let { architecture } = mounted.state;
-    architecture = architectureModelActual.addArchitectureLink(architecture, { from: services[0].id, to: services[1].id, protocol: 'rest' }, mounted.state.domains);
+    architecture = architectureModel.addArchitectureLink(architecture, { from: services[0].id, to: services[1].id, protocol: 'rest' }, mounted.state.domains);
     mounted.state.architecture = architecture;
     mounted.canvas.renderArchitecture();
     return { ...mounted, services };
@@ -1765,7 +1760,7 @@ describe('createArchitectureCanvas — links on the canvas and in the list', () 
     expect(dom.architectureLinkList.children[0].children[0].children[0].textContent)
       .toBe('Core → Payments Settleme…');
 
-    state.architecture = architectureModelActual.addArchitectureLink(state.architecture, { from: services[0].id, to: services[2].id, protocol: 'grpc' }, state.domains);
+    state.architecture = architectureModel.addArchitectureLink(state.architecture, { from: services[0].id, to: services[2].id, protocol: 'grpc' }, state.domains);
     canvas.renderArchitecture();
 
     expect(dom.architectureLinksHint.textContent).toBe('2 connections · Remove here');
@@ -1929,7 +1924,7 @@ describe('createArchitectureCanvas — issue list and navigation', () => {
     addService(dom, 'Payments API');
     const payments = serviceNamed(state, 'Payments API');
     const core = state.architecture.services.find((service: any) => service.kind === 'core');
-    validationMock.collectArchitectureIssues.mockImplementation(() => [
+    collectArchitectureIssues.mockImplementation(() => [
       { message: 'odd', entityId: null, severity: 'bogus' },
       { message: 'service issue', entityId: payments.id, severity: 'warn' },
       { message: 'ghost issue', entityId: 'nothing-here', severity: 'error' },
@@ -1962,7 +1957,7 @@ describe('createArchitectureCanvas — issue list and navigation', () => {
 
     expect(dom.architectureTabValidateContext.dataset.severity).toBe('warn');
 
-    validationMock.collectArchitectureIssues.mockImplementation(() => []);
+    collectArchitectureIssues.mockImplementation(() => []);
     canvas.renderArchitecture();
 
     expect(dom.architectureTabValidateContext.dataset.severity).toBe('ok');
@@ -1999,7 +1994,7 @@ describe('createArchitectureCanvas — states the normaliser never produces', ()
   it('shows raw ids for domains and services that no longer resolve, and draws no dangling link', () => {
     expect.hasAssertions();
     const { cells } = installPanels(ctx);
-    architectureModelMock.normalizeArchitectureInput.mockImplementation(ghostArchitecture);
+    normalizeArchitectureInput.mockImplementation(ghostArchitecture);
     const state: any = { domains: [{ id: 'domain-orphan', name: 'Orphan' }], architecture: undefined };
     const { dom, canvas } = mount({ state });
 
@@ -2031,7 +2026,7 @@ describe('createArchitectureCanvas — states the normaliser never produces', ()
 
   it('labels ghost domains by id even when the shell has no domain list at all', () => {
     expect.hasAssertions();
-    architectureModelMock.normalizeArchitectureInput.mockImplementation(ghostArchitecture);
+    normalizeArchitectureInput.mockImplementation(ghostArchitecture);
     const { dom, canvas } = mount({ state: { domains: undefined, architecture: undefined } });
 
     canvas.renderArchitecture();
@@ -2057,7 +2052,7 @@ describe('createArchitectureCanvas — states the normaliser never produces', ()
     canvas.renderArchitecture();
     addService(dom, 'Empty Split');
     const [core, empty] = state.architecture.services;
-    state.architecture = architectureModelActual.addArchitectureLink(state.architecture, { from: core.id, to: empty.id, protocol: 'rest' }, state.domains);
+    state.architecture = architectureModel.addArchitectureLink(state.architecture, { from: core.id, to: empty.id, protocol: 'rest' }, state.domains);
     canvas.renderArchitecture();
 
     dom.architectureExportImageBtn.dispatch('click', {});
@@ -2071,7 +2066,7 @@ describe('createArchitectureCanvas — states the normaliser never produces', ()
 
   it('exports ghost domain ids when a service lists a domain the shell does not know', () => {
     expect.hasAssertions();
-    architectureModelMock.normalizeArchitectureInput.mockImplementation(ghostArchitecture);
+    normalizeArchitectureInput.mockImplementation(ghostArchitecture);
     const written: string[] = [];
     const originalCreate = ctx.document.createElement;
     ctx.document.createElement = (tag: string) => {
@@ -2094,7 +2089,7 @@ describe('createArchitectureCanvas — states the normaliser never produces', ()
 
   it('renders calm empty prompts when the architecture has no services at all', () => {
     expect.hasAssertions();
-    architectureModelMock.normalizeArchitectureInput.mockImplementation(() => ({ services: [], links: [] }));
+    normalizeArchitectureInput.mockImplementation(() => ({ services: [], links: [] }));
     const state: any = { domains: createDomains(), architecture: undefined };
     const { dom, canvas } = mount({ state });
 
@@ -2117,7 +2112,7 @@ describe('createArchitectureCanvas — states the normaliser never produces', ()
 
   it('creates a domain without hosting it when there is no service to host it', () => {
     expect.hasAssertions();
-    architectureModelMock.normalizeArchitectureInput.mockImplementation(() => ({ services: [], links: [] }));
+    normalizeArchitectureInput.mockImplementation(() => ({ services: [], links: [] }));
     const state: any = { domains: [], architecture: undefined };
     const { dom, canvas } = mount({ state });
     canvas.renderArchitecture();
@@ -2171,7 +2166,7 @@ describe('createArchitectureCanvas — optional chrome is optional', () => {
 
   it('skips inspector chrome that is absent when nothing is selected', () => {
     expect.hasAssertions();
-    architectureModelMock.normalizeArchitectureInput.mockImplementation(() => ({ services: [], links: [] }));
+    normalizeArchitectureInput.mockImplementation(() => ({ services: [], links: [] }));
     const dom = createExtendedDom();
     [
       'architectureInspectHint', 'architectureMoveDomainHint', 'architectureOpenDomainsBtn',
@@ -2237,7 +2232,7 @@ describe('createArchitectureCanvas — model drift between render and click', ()
 
   it('sends a domain back to the first service when the model has no Core service', () => {
     expect.hasAssertions();
-    architectureModelMock.normalizeArchitectureInput.mockImplementation(splitOnly);
+    normalizeArchitectureInput.mockImplementation(splitOnly);
     const { dom, saveState, canvas } = mount({ state: { domains: [], architecture: undefined } });
     canvas.renderArchitecture();
     saveState.mockClear();
@@ -2249,11 +2244,11 @@ describe('createArchitectureCanvas — model drift between render and click', ()
 
   it('does nothing when the model lost every service before "To Core" is clicked', () => {
     expect.hasAssertions();
-    architectureModelMock.normalizeArchitectureInput.mockImplementation(splitOnly);
+    normalizeArchitectureInput.mockImplementation(splitOnly);
     const { dom, saveState, canvas } = mount({ state: { domains: [], architecture: undefined } });
     canvas.renderArchitecture();
     saveState.mockClear();
-    architectureModelMock.normalizeArchitectureInput.mockImplementation(emptyModel);
+    normalizeArchitectureInput.mockImplementation(emptyModel);
 
     dom.architectureServiceDomains.children[0].children[1].dispatch('click', {});
 
@@ -2265,7 +2260,7 @@ describe('createArchitectureCanvas — model drift between render and click', ()
     const { dom, state, canvas } = mount();
     canvas.renderArchitecture();
     dom.architectureDomainNameInput.value = 'Orders';
-    architectureModelMock.normalizeArchitectureInput
+    normalizeArchitectureInput
       .mockImplementationOnce(emptyModel);
 
     dom.architectureAddDomainBtn.dispatch('click', {});
@@ -2280,7 +2275,7 @@ describe('createArchitectureCanvas — model drift between render and click', ()
     const { dom, state, canvas } = mount();
     canvas.renderArchitecture();
     const before = state.selectedArchitectureServiceId;
-    architectureModelMock.normalizeArchitectureInput.mockImplementation(emptyModel);
+    normalizeArchitectureInput.mockImplementation(emptyModel);
 
     addService(dom, 'Vanishing Split');
 
