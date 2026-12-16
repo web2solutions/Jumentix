@@ -322,6 +322,7 @@
     "test:integrity": "bun ci-cd/check-test-integrity.js",
     "rtdb:export-rules": "bun ci-cd/export-database-rules.js",
     "config-eslint:test": "bun run --filter @jumentix/config-eslint test",
+    "config-eslint:test:coverage": "bun run --cwd packages/config-eslint build && bun test packages/config-eslint/test --coverage --coverage-reporter=lcov --coverage-dir=coverage/config-eslint",
     "frontend:test:unit": "bun run --filter @jumentix/frontend test",
     "frontend:test:coverage": "bun run --filter @jumentix/frontend test:coverage",
     "frontend:coverage:check": "bun apps/frontend/scripts/check-coverage.js",

@@ -13,6 +13,12 @@ be reused.
 
 ## Requirement
 
+Clauses 1–4 are the cutover contract. They are not in force while the Cutover
+section says the executing root gate is still `.eslintrc.js` on ESLint 8.
+What is in force now is clause 6: `@jumentix/config-eslint` and its contract
+suite. A measured strict count on the tree being cut over is the only evidence
+that clauses 1–4 have started.
+
 1. **One shared flat-config source.** `@jumentix/config-eslint`
    (`packages/config-eslint`) is the only place ESLint rules are defined in
    this repository. Root, `apps/frontend`, `apps/jumentix-website` and the

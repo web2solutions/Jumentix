@@ -1,3 +1,4 @@
+import { join } from 'node:path';
 import { fixturesRoot, lintFixtures, ruleIds } from './helpers';
 import {
   base,
@@ -18,6 +19,16 @@ const FIXTURES = fixturesRoot();
 // ternary inside `it`.
 const severityOf = (rule: unknown): unknown => (Array.isArray(rule) ? rule[0] : rule);
 const fromFixtures = (relative: string): string => `${FIXTURES}${relative}`;
+const namedBlock = (
+  config: ReadonlyArray<{ name?: string }>,
+  name: string
+): { name?: string, files?: unknown, rules?: Record<string, unknown> } => {
+  const block = config.find((entry) => entry.name === name);
+  if (!block) {
+    throw new Error(`missing config block ${name}`);
+  }
+  return block;
+};
 
 describe('profile fixtures — positive passes, negative flags', () => {
   it('base: no-console flags, clean module passes', async () => {
@@ -128,5 +139,46 @@ describe('profile fixtures — positive passes, negative flags', () => {
     expect([0, 'off']).toContainEqual(severityOf(calculated.rules.semi));
     expect([0, 'off']).toContainEqual(severityOf(calculated.rules.quotes));
     expect(results.length).toBeGreaterThan(0);
+  });
+
+  it('node: a directory off-list expands, a file glob stays literal', () => {
+    expect.hasAssertions();
+    const config = node({
+      noUnsupportedFeaturesOffFiles: ['apps/frontend/**', 'scripts/one.js']
+    });
+    const block = namedBlock(config, 'jumentix/node-no-unsupported-scoped-off');
+    expect(block.files).toStrictEqual([
+      'apps/frontend/**/*.ts',
+      'apps/frontend/**/*.js',
+      'apps/frontend/**/*.mts',
+      'apps/frontend/**/*.mjs',
+      'apps/frontend/**/*.cts',
+      'apps/frontend/**/*.cjs',
+      'scripts/one.js'
+    ]);
+    expect(block.rules['n/no-unsupported-features/node-builtins']).toBe('off');
+  });
+
+  it('typescript and vue: resolver projects wire import-x and ignore .vue', () => {
+    expect.hasAssertions();
+    const project = join(__dirname, '..', '..', '..', 'tsconfig.json');
+    const tsBlock = namedBlock(
+      typescript({ resolverProjects: [project] }),
+      'jumentix/import-resolver'
+    );
+    const vueBlock = namedBlock(
+      vue({ resolverProjects: [project] }),
+      'jumentix/vue-import-resolver'
+    );
+    expect(tsBlock.rules['import-x/no-unresolved']).toStrictEqual([
+      'error',
+      { ignore: ['\\.vue$'] }
+    ]);
+    expect(vueBlock.rules['import-x/no-unresolved']).toStrictEqual([
+      'error',
+      { ignore: ['\\.vue$'] }
+    ]);
+    expect(tsBlock.files).toContain('**/*.ts');
+    expect(vueBlock.files).toStrictEqual(['**/*.vue']);
   });
 });
