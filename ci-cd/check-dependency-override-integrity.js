@@ -114,7 +114,12 @@ const REQUIRED_OVERRIDES = {
   'follow-redirects': '1.16.2',
   // Raised on 2026-10-23 (JUM-944): GHSA-587h-7wmj-h5pm via vite launch-editor;
   // fixed on vite >=8.3.3.
-  vite: '^8.3.5',
+  // Raised on 2026-12-16: GHSA-p4f5-76q4-ffq7 is fixed in vite >=8.3.7.
+  vite: '^8.3.7',
+  // Raised on 2026-12-16: GHSA-rfgr-cjwv-66j6 is fixed in semver >=6.3.2 and >=7.8.6.
+  // A flat pin would move the 6.x dependents onto 7. The @major selector keeps each line.
+  'semver@6': '^6.3.2',
+  'semver@7': '^7.8.6',
   // Raised on 2026-10-23 (JUM-944): GHSA-2464-fhr4-w9xw / GHSA-673q-mjm6-r5xr /
   // GHSA-p3m5-59mp-jv5r — Next.js 16.x fixed at >=16.4.1.
   // Raised on 2026-11-18 (JUM-955): GHSA-mfr8-8qww-v76h / GHSA-vc7v-qv4w-wrv8

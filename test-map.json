@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "description": "Hexagonal Test Pyramid manifest — Bun unit + Node integration + layer-aware gates",
+  "description": "Hexagonal Test Pyramid manifest \u2014 Bun unit + Node integration + layer-aware gates",
   "layers": {
     "contracts": {
       "dependsOn": [],
@@ -3936,7 +3936,7 @@
       "script": "test:integration:mutex",
       "runner": "node",
       "ciRunner": "node",
-      "reason": "Bun cannot load restify: it pulls spdy -> handle-thing -> process.binding(\"stream_wrap\"), unimplemented in Bun (oven-sh/bun#4957). Node/Jest is the declared boundary under Requirement 096 §4.",
+      "reason": "Bun cannot load restify: it pulls spdy -> handle-thing -> process.binding(\"stream_wrap\"), unimplemented in Bun (oven-sh/bun#4957). Node/Jest is the declared boundary under Requirement 096 \u00a74.",
       "tier": "nightly",
       "timeoutMs": 120000
     },
@@ -3976,7 +3976,7 @@
       "script": "test:integration:restify",
       "runner": "node",
       "ciRunner": "node",
-      "reason": "Bun cannot load restify: it pulls spdy -> handle-thing -> process.binding(\"stream_wrap\"), unimplemented in Bun (oven-sh/bun#4957). Node/Jest is the declared boundary under Requirement 096 §4.",
+      "reason": "Bun cannot load restify: it pulls spdy -> handle-thing -> process.binding(\"stream_wrap\"), unimplemented in Bun (oven-sh/bun#4957). Node/Jest is the declared boundary under Requirement 096 \u00a74.",
       "tier": "gate",
       "timeoutMs": 600000
     },
@@ -3990,7 +3990,7 @@
       "script": "test:integration:restify",
       "runner": "node",
       "ciRunner": "node",
-      "reason": "Bun cannot load restify: it pulls spdy -> handle-thing -> process.binding(\"stream_wrap\"), unimplemented in Bun (oven-sh/bun#4957). Node/Jest is the declared boundary under Requirement 096 §4.",
+      "reason": "Bun cannot load restify: it pulls spdy -> handle-thing -> process.binding(\"stream_wrap\"), unimplemented in Bun (oven-sh/bun#4957). Node/Jest is the declared boundary under Requirement 096 \u00a74.",
       "tier": "gate",
       "timeoutMs": 600000
     },
@@ -4004,7 +4004,7 @@
       "script": "test:integration:restify",
       "runner": "node",
       "ciRunner": "node",
-      "reason": "Bun cannot load restify: it pulls spdy -> handle-thing -> process.binding(\"stream_wrap\"), unimplemented in Bun (oven-sh/bun#4957). Node/Jest is the declared boundary under Requirement 096 §4.",
+      "reason": "Bun cannot load restify: it pulls spdy -> handle-thing -> process.binding(\"stream_wrap\"), unimplemented in Bun (oven-sh/bun#4957). Node/Jest is the declared boundary under Requirement 096 \u00a74.",
       "tier": "gate",
       "timeoutMs": 600000
     },
@@ -4018,7 +4018,7 @@
       "script": "test:integration:restify",
       "runner": "node",
       "ciRunner": "node",
-      "reason": "Bun cannot load restify: it pulls spdy -> handle-thing -> process.binding(\"stream_wrap\"), unimplemented in Bun (oven-sh/bun#4957). Node/Jest is the declared boundary under Requirement 096 §4.",
+      "reason": "Bun cannot load restify: it pulls spdy -> handle-thing -> process.binding(\"stream_wrap\"), unimplemented in Bun (oven-sh/bun#4957). Node/Jest is the declared boundary under Requirement 096 \u00a74.",
       "tier": "gate",
       "timeoutMs": 600000
     },
@@ -4032,7 +4032,7 @@
       "script": "test:integration:restify",
       "runner": "node",
       "ciRunner": "node",
-      "reason": "Bun cannot load restify: it pulls spdy -> handle-thing -> process.binding(\"stream_wrap\"), unimplemented in Bun (oven-sh/bun#4957). Node/Jest is the declared boundary under Requirement 096 §4.",
+      "reason": "Bun cannot load restify: it pulls spdy -> handle-thing -> process.binding(\"stream_wrap\"), unimplemented in Bun (oven-sh/bun#4957). Node/Jest is the declared boundary under Requirement 096 \u00a74.",
       "tier": "gate",
       "timeoutMs": 600000
     },
@@ -4046,7 +4046,7 @@
       "script": "test:integration:restify",
       "runner": "node",
       "ciRunner": "node",
-      "reason": "Bun cannot load restify: it pulls spdy -> handle-thing -> process.binding(\"stream_wrap\"), unimplemented in Bun (oven-sh/bun#4957). Node/Jest is the declared boundary under Requirement 096 §4.",
+      "reason": "Bun cannot load restify: it pulls spdy -> handle-thing -> process.binding(\"stream_wrap\"), unimplemented in Bun (oven-sh/bun#4957). Node/Jest is the declared boundary under Requirement 096 \u00a74.",
       "tier": "gate",
       "timeoutMs": 600000
     },
@@ -4060,7 +4060,7 @@
       "script": "test:integration:restify",
       "runner": "node",
       "ciRunner": "node",
-      "reason": "Bun cannot load restify: it pulls spdy -> handle-thing -> process.binding(\"stream_wrap\"), unimplemented in Bun (oven-sh/bun#4957). Node/Jest is the declared boundary under Requirement 096 §4.",
+      "reason": "Bun cannot load restify: it pulls spdy -> handle-thing -> process.binding(\"stream_wrap\"), unimplemented in Bun (oven-sh/bun#4957). Node/Jest is the declared boundary under Requirement 096 \u00a74.",
       "tier": "gate",
       "timeoutMs": 600000
     },
@@ -4074,7 +4074,7 @@
       "script": "test:integration:restify",
       "runner": "node",
       "ciRunner": "node",
-      "reason": "Bun cannot load restify: it pulls spdy -> handle-thing -> process.binding(\"stream_wrap\"), unimplemented in Bun (oven-sh/bun#4957). Node/Jest is the declared boundary under Requirement 096 §4.",
+      "reason": "Bun cannot load restify: it pulls spdy -> handle-thing -> process.binding(\"stream_wrap\"), unimplemented in Bun (oven-sh/bun#4957). Node/Jest is the declared boundary under Requirement 096 \u00a74.",
       "tier": "gate",
       "timeoutMs": 600000
     },
@@ -4088,7 +4088,7 @@
       "script": "test:integration:restify",
       "runner": "node",
       "ciRunner": "node",
-      "reason": "Bun cannot load restify: it pulls spdy -> handle-thing -> process.binding(\"stream_wrap\"), unimplemented in Bun (oven-sh/bun#4957). Node/Jest is the declared boundary under Requirement 096 §4.",
+      "reason": "Bun cannot load restify: it pulls spdy -> handle-thing -> process.binding(\"stream_wrap\"), unimplemented in Bun (oven-sh/bun#4957). Node/Jest is the declared boundary under Requirement 096 \u00a74.",
       "tier": "gate",
       "timeoutMs": 600000
     },
@@ -4102,7 +4102,7 @@
       "script": "test:integration:restify",
       "runner": "node",
       "ciRunner": "node",
-      "reason": "Bun cannot load restify: it pulls spdy -> handle-thing -> process.binding(\"stream_wrap\"), unimplemented in Bun (oven-sh/bun#4957). Node/Jest is the declared boundary under Requirement 096 §4.",
+      "reason": "Bun cannot load restify: it pulls spdy -> handle-thing -> process.binding(\"stream_wrap\"), unimplemented in Bun (oven-sh/bun#4957). Node/Jest is the declared boundary under Requirement 096 \u00a74.",
       "tier": "gate",
       "timeoutMs": 600000
     },
@@ -4116,7 +4116,7 @@
       "script": "test:integration:restify",
       "runner": "node",
       "ciRunner": "node",
-      "reason": "Bun cannot load restify: it pulls spdy -> handle-thing -> process.binding(\"stream_wrap\"), unimplemented in Bun (oven-sh/bun#4957). Node/Jest is the declared boundary under Requirement 096 §4.",
+      "reason": "Bun cannot load restify: it pulls spdy -> handle-thing -> process.binding(\"stream_wrap\"), unimplemented in Bun (oven-sh/bun#4957). Node/Jest is the declared boundary under Requirement 096 \u00a74.",
       "tier": "gate",
       "timeoutMs": 600000
     },
@@ -4130,7 +4130,7 @@
       "script": "test:integration:restify",
       "runner": "node",
       "ciRunner": "node",
-      "reason": "Bun cannot load restify: it pulls spdy -> handle-thing -> process.binding(\"stream_wrap\"), unimplemented in Bun (oven-sh/bun#4957). Node/Jest is the declared boundary under Requirement 096 §4.",
+      "reason": "Bun cannot load restify: it pulls spdy -> handle-thing -> process.binding(\"stream_wrap\"), unimplemented in Bun (oven-sh/bun#4957). Node/Jest is the declared boundary under Requirement 096 \u00a74.",
       "tier": "gate",
       "timeoutMs": 600000
     },
@@ -4144,7 +4144,7 @@
       "script": "test:integration:restify",
       "runner": "node",
       "ciRunner": "node",
-      "reason": "Bun cannot load restify: it pulls spdy -> handle-thing -> process.binding(\"stream_wrap\"), unimplemented in Bun (oven-sh/bun#4957). Node/Jest is the declared boundary under Requirement 096 §4.",
+      "reason": "Bun cannot load restify: it pulls spdy -> handle-thing -> process.binding(\"stream_wrap\"), unimplemented in Bun (oven-sh/bun#4957). Node/Jest is the declared boundary under Requirement 096 \u00a74.",
       "tier": "gate",
       "timeoutMs": 600000
     },
@@ -4158,7 +4158,7 @@
       "script": "test:integration:restify",
       "runner": "node",
       "ciRunner": "node",
-      "reason": "Bun cannot load restify: it pulls spdy -> handle-thing -> process.binding(\"stream_wrap\"), unimplemented in Bun (oven-sh/bun#4957). Node/Jest is the declared boundary under Requirement 096 §4.",
+      "reason": "Bun cannot load restify: it pulls spdy -> handle-thing -> process.binding(\"stream_wrap\"), unimplemented in Bun (oven-sh/bun#4957). Node/Jest is the declared boundary under Requirement 096 \u00a74.",
       "tier": "gate",
       "timeoutMs": 600000
     },
@@ -4172,7 +4172,7 @@
       "script": "test:integration:restify",
       "runner": "node",
       "ciRunner": "node",
-      "reason": "Bun cannot load restify: it pulls spdy -> handle-thing -> process.binding(\"stream_wrap\"), unimplemented in Bun (oven-sh/bun#4957). Node/Jest is the declared boundary under Requirement 096 §4.",
+      "reason": "Bun cannot load restify: it pulls spdy -> handle-thing -> process.binding(\"stream_wrap\"), unimplemented in Bun (oven-sh/bun#4957). Node/Jest is the declared boundary under Requirement 096 \u00a74.",
       "tier": "gate",
       "timeoutMs": 600000
     },
@@ -4186,7 +4186,7 @@
       "script": "test:integration:restify",
       "runner": "node",
       "ciRunner": "node",
-      "reason": "Bun cannot load restify: it pulls spdy -> handle-thing -> process.binding(\"stream_wrap\"), unimplemented in Bun (oven-sh/bun#4957). Node/Jest is the declared boundary under Requirement 096 §4.",
+      "reason": "Bun cannot load restify: it pulls spdy -> handle-thing -> process.binding(\"stream_wrap\"), unimplemented in Bun (oven-sh/bun#4957). Node/Jest is the declared boundary under Requirement 096 \u00a74.",
       "tier": "gate",
       "timeoutMs": 600000
     },
@@ -4200,7 +4200,7 @@
       "script": "test:integration:restify",
       "runner": "node",
       "ciRunner": "node",
-      "reason": "Bun cannot load restify: it pulls spdy -> handle-thing -> process.binding(\"stream_wrap\"), unimplemented in Bun (oven-sh/bun#4957). Node/Jest is the declared boundary under Requirement 096 §4.",
+      "reason": "Bun cannot load restify: it pulls spdy -> handle-thing -> process.binding(\"stream_wrap\"), unimplemented in Bun (oven-sh/bun#4957). Node/Jest is the declared boundary under Requirement 096 \u00a74.",
       "tier": "gate",
       "timeoutMs": 600000
     },
@@ -4214,7 +4214,7 @@
       "script": "test:integration:restify",
       "runner": "node",
       "ciRunner": "node",
-      "reason": "Bun cannot load restify: it pulls spdy -> handle-thing -> process.binding(\"stream_wrap\"), unimplemented in Bun (oven-sh/bun#4957). Node/Jest is the declared boundary under Requirement 096 §4.",
+      "reason": "Bun cannot load restify: it pulls spdy -> handle-thing -> process.binding(\"stream_wrap\"), unimplemented in Bun (oven-sh/bun#4957). Node/Jest is the declared boundary under Requirement 096 \u00a74.",
       "tier": "gate",
       "timeoutMs": 600000
     },
@@ -4228,7 +4228,7 @@
       "script": "test:integration:restify",
       "runner": "node",
       "ciRunner": "node",
-      "reason": "Bun cannot load restify: it pulls spdy -> handle-thing -> process.binding(\"stream_wrap\"), unimplemented in Bun (oven-sh/bun#4957). Node/Jest is the declared boundary under Requirement 096 §4.",
+      "reason": "Bun cannot load restify: it pulls spdy -> handle-thing -> process.binding(\"stream_wrap\"), unimplemented in Bun (oven-sh/bun#4957). Node/Jest is the declared boundary under Requirement 096 \u00a74.",
       "tier": "gate",
       "timeoutMs": 600000
     },
@@ -4242,7 +4242,7 @@
       "script": "test:integration:restify",
       "runner": "node",
       "ciRunner": "node",
-      "reason": "Bun cannot load restify: it pulls spdy -> handle-thing -> process.binding(\"stream_wrap\"), unimplemented in Bun (oven-sh/bun#4957). Node/Jest is the declared boundary under Requirement 096 §4.",
+      "reason": "Bun cannot load restify: it pulls spdy -> handle-thing -> process.binding(\"stream_wrap\"), unimplemented in Bun (oven-sh/bun#4957). Node/Jest is the declared boundary under Requirement 096 \u00a74.",
       "tier": "gate",
       "timeoutMs": 600000
     },
@@ -4256,7 +4256,7 @@
       "script": "test:integration:restify",
       "runner": "node",
       "ciRunner": "node",
-      "reason": "Bun cannot load restify: it pulls spdy -> handle-thing -> process.binding(\"stream_wrap\"), unimplemented in Bun (oven-sh/bun#4957). Node/Jest is the declared boundary under Requirement 096 §4.",
+      "reason": "Bun cannot load restify: it pulls spdy -> handle-thing -> process.binding(\"stream_wrap\"), unimplemented in Bun (oven-sh/bun#4957). Node/Jest is the declared boundary under Requirement 096 \u00a74.",
       "tier": "gate",
       "timeoutMs": 600000
     },
@@ -5171,6 +5171,66 @@
       "runner": "bun",
       "tier": "gate",
       "timeoutMs": 120000
+    },
+    {
+      "id": "packages/config-eslint/test/contract.test.ts",
+      "path": "packages/config-eslint/test/contract.test.ts",
+      "layer": "tooling",
+      "kind": "non-hexagonal",
+      "type": "unit",
+      "runner": "bun",
+      "tier": "gate",
+      "timeoutMs": 120000,
+      "script": "config-eslint:test",
+      "reason": "ESLint 9 flat-config contract suite. Root Jest resolves ESLint 8 and cannot load the .js specifiers."
+    },
+    {
+      "id": "packages/config-eslint/test/empty-glob.test.ts",
+      "path": "packages/config-eslint/test/empty-glob.test.ts",
+      "layer": "tooling",
+      "kind": "non-hexagonal",
+      "type": "unit",
+      "runner": "bun",
+      "tier": "gate",
+      "timeoutMs": 120000,
+      "script": "config-eslint:test",
+      "reason": "ESLint 9 flat-config contract suite. Root Jest resolves ESLint 8 and cannot load the .js specifiers."
+    },
+    {
+      "id": "packages/config-eslint/test/exports.test.ts",
+      "path": "packages/config-eslint/test/exports.test.ts",
+      "layer": "tooling",
+      "kind": "non-hexagonal",
+      "type": "unit",
+      "runner": "bun",
+      "tier": "gate",
+      "timeoutMs": 120000,
+      "script": "config-eslint:test",
+      "reason": "ESLint 9 flat-config contract suite. Root Jest resolves ESLint 8 and cannot load the .js specifiers."
+    },
+    {
+      "id": "packages/config-eslint/test/external.test.ts",
+      "path": "packages/config-eslint/test/external.test.ts",
+      "layer": "tooling",
+      "kind": "non-hexagonal",
+      "type": "unit",
+      "runner": "bun",
+      "tier": "gate",
+      "timeoutMs": 120000,
+      "script": "config-eslint:test",
+      "reason": "ESLint 9 flat-config contract suite. Root Jest resolves ESLint 8 and cannot load the .js specifiers."
+    },
+    {
+      "id": "packages/config-eslint/test/snapshot.test.ts",
+      "path": "packages/config-eslint/test/snapshot.test.ts",
+      "layer": "tooling",
+      "kind": "non-hexagonal",
+      "type": "unit",
+      "runner": "bun",
+      "tier": "gate",
+      "timeoutMs": 120000,
+      "script": "config-eslint:test",
+      "reason": "ESLint 9 flat-config contract suite. Root Jest resolves ESLint 8 and cannot load the .js specifiers."
     },
     {
       "id": "packages/database-client-factory/test/compileDatabaseClient.test.ts",
@@ -6319,9 +6379,9 @@
     "shadowEnv": "JUMENTIX_GATE_V2_SHADOW"
   },
   "stats": {
-    "unit": 380,
+    "unit": 385,
     "integration": 104,
     "smoke": 2,
-    "suites": 547
+    "suites": 552
   }
 }
