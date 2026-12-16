@@ -72,7 +72,13 @@ module.exports = {
   },
   testPathIgnorePatterns: [
     ...unsupportedRuntimeIgnorePatterns,
-    ...redisIntegrationIgnorePatterns
+    ...redisIntegrationIgnorePatterns,
+    // The contract suite loads the package's ESLint 9. Root Jest resolves
+    // ESLint 8 and cannot follow the `.js` specifiers in the TypeScript
+    // source. `config-eslint:test` runs it under Bun. `test:coverage` globs
+    // `packages/[^/]+/test`, so without this ignore the coverage job fails
+    // on files the task gate already runs elsewhere (JUM-7).
+    '<rootDir>/packages/config-eslint/test/'
   ],
   // Entries are REGEXES, not globs: an unescaped leading dot matches any
   // character, so '.build' silently excluded every path containing '<x>build'

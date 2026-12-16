@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "448967187321aaccd3e90b9590992cd4f46035b8",
+  "sourceCommit": "9bb6f1e3856fbd0b15b496eb0bda25dc899ad515",
   "exclusions": [
     "**/.agents/**",
     "**/.claude/**",
@@ -3648,7 +3648,7 @@
       "source": "apps/frontend/index.html"
     },
     "frontend/package.json": {
-      "sha256": "98162391a857d4ec9966e689955925fe42d1169c94324372241e201f8ab3097b",
+      "sha256": "3f516674df74c9f668be85b419950e8982f7d3bb1222fd3dc18082958e99bd79",
       "source": "apps/frontend/package.json"
     },
     "frontend/public/android-icon-144x144.png": {

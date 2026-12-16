@@ -214,6 +214,9 @@ This file consolidates non-functional requirements already requested and stored 
   starting or resuming work, avoiding silent overlap or duplicate delivery.
 - `129` Agents must publish and consume the Firebase RTDB agent progress bus for
   machine-readable peer sync; Firestore remains ownership SSOT (`089` / `121`).
+- `140` ESLint rules live in `@jumentix/config-eslint`. The root gate stays
+  on `.eslintrc.js` and ESLint 8 until a strict run of those profiles on
+  current `dev` reports zero errors. PR 545 is not that cutover (`065` / `112`).
 - `138` Agents working on this repository must use ai-memory for durable
   cross-session and cross-harness memory; retrieve before resuming prior work;
   keep managed instruction blocks and project skills in-tree (`077` / `121`).
