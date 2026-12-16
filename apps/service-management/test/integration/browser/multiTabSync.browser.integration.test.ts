@@ -62,6 +62,31 @@ async function waitForDomain(page: Page, name: string) {
   throw new Error(`waitForDomain timed out for ${name}`);
 }
 
+/** Wait until the real IndexedDB document contains the domain name. */
+async function waitForDurableDomain(page: Page, name: string) {
+  await page.waitForFunction(
+    (expected) => new Promise((resolve) => {
+      const request = indexedDB.open('service-management');
+      request.onsuccess = () => {
+        try {
+          const tx = request.result.transaction('designerDocuments', 'readonly');
+          const getRequest = tx.objectStore('designerDocuments').get('service-management.v1');
+          getRequest.onsuccess = () => {
+            const value = getRequest.result;
+            resolve(typeof value === 'string' && value.includes(String(expected)));
+          };
+          getRequest.onerror = () => resolve(false);
+        } catch (_) {
+          resolve(false);
+        }
+      };
+      request.onerror = () => resolve(false);
+    }),
+    name,
+    { polling: 250, timeout: 20000 }
+  );
+}
+
 /**
  * Clear the status region before the action whose remote announcement is
  * awaited, so the wait below cannot match an earlier announcement.
@@ -250,6 +275,10 @@ describe('serviceManagement multi-tab write-event sync (JUM-485)', () => {
     await waitForDomain(pageA, 'Alpha Remote');
     await waitForDomain(pageB, 'Alpha Remote');
     await waitForRemoteChangeStatus(pageB);
+    // A's convergence save must be the document B reads. A fixed pause only
+    // after the sample load was not enough: under CI load last-writer-wins
+    // dropped Beta Remote (dev integration job 11349).
+    await waitForDurableDomain(pageA, 'Alpha Remote');
 
     // B writes; A converges — the channel works in both directions.
     await armRemoteChangeStatus(pageA);
