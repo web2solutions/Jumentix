@@ -19,7 +19,7 @@ What is in force now is clause 6: `@jumentix/config-eslint` and its contract
 suite. A measured strict count on the tree being cut over is the only evidence
 that clauses 1–4 have started.
 
-1. **One shared flat-config source.** `@jumentix/config-eslint`
+1. **At cutover, one shared flat-config source.** `@jumentix/config-eslint`
    (`packages/config-eslint`) is the only place ESLint rules are defined in
    this repository. Root, `apps/frontend`, `apps/jumentix-website` and the
    `cli-init` frontend template import its profiles (`base`, `typescript`,
@@ -29,18 +29,18 @@ that clauses 1–4 have started.
    blocks are limited to `ignores` and `languageOptions.globals` wiring, each
    with a one-line justification comment.
 
-2. **One pinned ESLint major.** Every workspace runs the same ESLint version
+2. **At cutover, one pinned ESLint major.** Every workspace runs the same ESLint version
    (9.x), pinned in each `package.json`; `deps:check-overrides` and
    `bun install --frozen-lockfile` must stay green with zero peer-dependency
    warnings in the ESLint family.
 
-3. **Prettier is the sole formatting authority.** Formatting is owned by
+3. **At cutover, Prettier is the sole formatting authority.** Formatting is owned by
    `prettier.config.mjs` and enforced by `bun run format:check`. ESLint never
    fights Prettier: `eslint-config-prettier` closes every consumer's
    flat-config array, `eslint-plugin-prettier` is banned, and formatting-only
    changes land in their own commits, never mixed into behavior fixes.
 
-4. **Zero-warning gates with false-green proof.** Every `lint` invocation
+4. **At cutover, zero-warning gates with false-green proof.** Every `lint` invocation
    (root, frontend, website) runs with `--max-warnings=0`. A lint or format
    gate must be proven to fail: an empty file-discovery glob is a hard
    failure, not "0 problems"; file counts are reported per run so shrinking
