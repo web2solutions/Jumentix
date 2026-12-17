@@ -55,8 +55,12 @@ const REQUIRED_OVERRIDES = {
   // Raised on 2026-08-11: GHSA-5p4m-2wfm-xmqj has no 4.x backport.
   'js-yaml': '^5.2.3',
   send: '^1.2.0',
-  ws: '^8.18.3',
-  tar: '^7.5.17',
+  // Raised on 2026-12-12: GHSA-37g9-w4hg-h9qr is fixed in ws >=8.23.0.
+  ws: '^8.23.2',
+  // Raised on 2026-12-12: GHSA-ph3c-p786-j4rp is fixed in tar >=7.5.24.
+  // The rest of the 2026-12 node-tar wave is 8.x-only; node-gyp and sqlite3
+  // still declare tar ^7.5, so those stay in ACCEPTED_RISK.
+  tar: '^7.5.24',
   'find-my-way': '^9.7.0',
   // Raised on 2026-08-11: postcss 8.5.26 lifts nanoid to the fixed 3.3.17+ line.
   postcss: '^8.5.26',
@@ -72,7 +76,8 @@ const REQUIRED_OVERRIDES = {
   // systeminformation >=5.33.16. Cypress pulls ^5.31.1, which resolved 5.33.15.
   systeminformation: '^5.33.16',
   svgo: '^4.0.2',
-  'fast-xml-parser': '^5.10.1',
+  // Raised on 2026-12-12: GHSA-7cfw-w2rf-f3jc is fixed in fast-xml-parser >=5.12.1.
+  'fast-xml-parser': '^5.12.1',
   'shell-quote': '^1.9.0',
   // Raised from ^2.1.2 on 2026-07-30 and again on 2026-08-11:
   // GHSA-rgw5-rvv9-x895 affects 5.0.8. Found by the
@@ -87,7 +92,21 @@ const REQUIRED_OVERRIDES = {
   // resolutions pin; flat override lifts GHSA-55q2-fjhq-7xh7 / GHSA-cmwh-pvxp-8882.
   // Raised again on 2026-10-23 (JUM-944): GHSA-cg2g-xh64-v4q7 / GHSA-mrv2-3pqr-j5jr
   // fixed in dompurify >=3.4.17.
-  dompurify: '^3.4.17',
+  // Raised on 2026-12-12: GHSA-hrxw-jjj6-2g2j is fixed in >=3.5.0 and
+  // GHSA-qm7q-q8h9-jg8q in >=3.4.18. 3.5.1 covers both.
+  dompurify: '^3.5.1',
+  // Raised on 2026-12-12: GHSA-ghv9-86vm-4v8m / GHSA-m6qr-m48x-3xhh /
+  // GHSA-w3gc-668g-rf8f are fixed in cross-spawn >=7.1.1. Stay on 7.x;
+  // eslint still declares ^7.0.2 and 8.0.0 is a new major.
+  'cross-spawn': '^7.1.2',
+  // Raised on 2026-12-12: GHSA-c8pq-854x-25q2 / GHSA-v775-f652-7rv6 are
+  // fixed in engine.io >=6.6.13, which socket.io's ~6.6.0 range already allows.
+  'engine.io': '^6.6.13',
+  // Raised on 2026-12-12: the websocket-driver 0.7.5 wave is fixed in >=0.8.3.
+  // faye-websocket 0.11.4 declares >=0.5.1 and still loads the 0.8 headers path.
+  'websocket-driver': '^0.8.3',
+  // Raised on 2026-12-12: GHSA-6jpm-p5cq-9q44 is fixed in terser >=5.51.3.
+  terser: '^5.51.4',
   // Raised on 2026-11-02 (JUM-953): GHSA-vc2v-76pw-4v95, fixed in compression >=1.8.2.
   compression: '^1.8.2',
   // Raised on 2026-10-23 (JUM-944): GHSA-8r9p-f939-6h3c / GHSA-q3jh-wrc6-jgq8.
@@ -95,7 +114,12 @@ const REQUIRED_OVERRIDES = {
   'follow-redirects': '1.16.2',
   // Raised on 2026-10-23 (JUM-944): GHSA-587h-7wmj-h5pm via vite launch-editor;
   // fixed on vite >=8.3.3.
-  vite: '^8.3.5',
+  // Raised on 2026-12-16: GHSA-p4f5-76q4-ffq7 is fixed in vite >=8.3.7.
+  vite: '^8.3.7',
+  // Raised on 2026-12-16: GHSA-rfgr-cjwv-66j6 is fixed in semver >=6.3.2 and >=7.8.6.
+  // A flat pin would move the 6.x dependents onto 7. The @major selector keeps each line.
+  'semver@6': '^6.3.2',
+  'semver@7': '^7.8.6',
   // Raised on 2026-10-23 (JUM-944): GHSA-2464-fhr4-w9xw / GHSA-673q-mjm6-r5xr /
   // GHSA-p3m5-59mp-jv5r — Next.js 16.x fixed at >=16.4.1.
   // Raised on 2026-11-18 (JUM-955): GHSA-mfr8-8qww-v76h / GHSA-vc7v-qv4w-wrv8
@@ -136,7 +160,8 @@ const REQUIRED_RESOLUTIONS = {
   undici: '^6.29.1',
   mermaid: '^11.16.1',
   // Raised on 2026-10-23 (JUM-944): align with override for GHSA-cg2g / GHSA-mrv2.
-  dompurify: '^3.4.17',
+  // Raised on 2026-12-12: align with the override for GHSA-hrxw / GHSA-qm7q.
+  dompurify: '^3.5.1',
 };
 
 /**

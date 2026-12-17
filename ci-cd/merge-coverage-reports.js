@@ -91,7 +91,11 @@ function main() {
     {
       path: path.join(root, 'coverage', 'frontend', 'lcov.info'),
       pathPrefix: 'apps/frontend/'
-    }
+    },
+    // Produced from the repository root, so SF: is already
+    // `packages/config-eslint/src/...`. Listed last: an earlier report wins
+    // when the same file appears in both.
+    path.join(root, 'coverage', 'config-eslint', 'lcov.info')
   ];
   const output = process.env.JUMENTIX_MERGED_LCOV
     || path.join(root, 'coverage', 'merged', 'lcov.info');

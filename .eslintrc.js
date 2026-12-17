@@ -24,6 +24,9 @@ module.exports = {
       // Packaged CLI seed slices (JUM-845): opaque data copied from apps/*,
       // not source owned by cli-init. Lint the seeds in their app homes.
       'packages/cli-init/templates',
+      // Deliberate violations for the ESLint 9 contract suite (requirement 140).
+      // The shared profiles lint these; the legacy root gate must not.
+      'packages/config-eslint/test/fixtures',
       '**/dist/**'
     ],
     parser: '@typescript-eslint/parser',

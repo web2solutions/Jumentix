@@ -603,6 +603,8 @@ jobs:
           else
             echo "No frontend coverage subjects in patch; skipping frontend:test:coverage."
           fi
+      - name: Produce config-eslint coverage for the patch report
+        run: bun run config-eslint:test:coverage
       - name: Enforce patch coverage
         run: |
           if [ "${GITHUB_EVENT_NAME}" = "pull_request" ]; then

@@ -200,7 +200,17 @@ jobs:
           name: Install Python virtualenv support
           command: |
             sudo apt-get update
-            sudo apt-get install -y python3-venv
+            # noble-security advertises python3.12 3.12.3-1ubuntu0.19 and
+            # 404s the deb (dev job 11402 on 702d7c4a, and job 11341).
+            # The updates pocket has a servable python3-venv. Pin the
+            # security pocket below every other candidate for this job.
+            printf 'Package: *\nPin: release a=noble-security\nPin-Priority: -1\n' \
+              | sudo tee /etc/apt/preferences.d/no-noble-security >/dev/null
+            if ! sudo apt-get install -y python3-venv; then
+              sudo rm -rf /var/lib/apt/lists/*
+              sudo apt-get update
+              sudo apt-get install -y -t noble-updates python3-venv
+            fi
       - run:
           name: Install pinned review tools
           command: ci-cd/install-pinned-review-tools.sh "$HOME/review-tools"
@@ -412,6 +422,13 @@ jobs:
             else
               echo "No frontend coverage subjects in patch; skipping frontend:test:coverage."
             fi
+      - run:
+          name: Produce config-eslint coverage for the patch report
+          command: |
+            source "$BASH_ENV"
+            # Root Jest ignores this suite (ESLint 9). The report is written
+            # from the repository root so SF: is packages/config-eslint/src/...
+            bun run config-eslint:test:coverage
       - run:
           name: Enforce patch coverage
           command: |
