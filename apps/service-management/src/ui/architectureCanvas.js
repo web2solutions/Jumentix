@@ -470,7 +470,12 @@ export function createArchitectureCanvas({ dom, state, actions, chrome = {} }) {
     if (input) input.value = '';
     clearFieldError(input, errorEl);
     revealArchitecturePanel('selected');
-    renderArchitecture();
+    // addDomain updates the designer model and does not paint it. The shell
+    // render covers the Domain Designer canvas and the model tree; the
+    // architecture panel still paints itself when the shell render is absent
+    // (the canvas unit harness).
+    if (typeof actions.render === 'function') actions.render();
+    else renderArchitecture();
     return created;
   }
 
@@ -1210,6 +1215,7 @@ export function createArchitectureCanvas({ dom, state, actions, chrome = {} }) {
     }
     const wireValidatedAutosave = (input, errorEl, validate) => {
       if (!input) return;
+      let suppressChange = false;
       const commit = () => {
         const result = validate(input.value);
         if (!result.ok) {
@@ -1223,12 +1229,19 @@ export function createArchitectureCanvas({ dom, state, actions, chrome = {} }) {
       input.addEventListener('input', () => {
         if (input.classList.contains('is-invalid')) clearFieldError(input, errorEl);
       });
-      input.addEventListener('change', commit);
+      input.addEventListener('change', () => {
+        if (suppressChange) return;
+        commit();
+      });
       input.addEventListener('keydown', (event) => {
         if (event.key !== 'Enter') return;
         event.preventDefault();
-        input.blur?.();
+        // Blur fires `change` in a real browser. Commit once, then blur so
+        // that change does not record a second undo snapshot.
         commit();
+        suppressChange = true;
+        input.blur?.();
+        suppressChange = false;
       });
     };
     wireValidatedAutosave(

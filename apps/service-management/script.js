@@ -3247,23 +3247,8 @@ function generateExamplesPreview() {
 function applyBackendTemplateSeedToState() {
   const result = buildStateFromSuiteExport(buildBackendTemplateSeedPayload(), state);
   if (!result.ok) {
-    state.domains = [];
-    state.relationships = [];
-    state.architecture = { services: [], links: [] };
-    state.selectedDomainId = null;
-    state.selectedEntityId = null;
-    state.selectedRelationshipId = null;
-    state.idCounter = 1;
-    state.view = {
-      zoom: 1,
-      compactEntities: false,
-      snapToGrid: true,
-      edgeStyle: 'curved',
-      modelCheckMinSeverity: 'info',
-      exportBlockCritical: true,
-      largeCanvasMode: false,
-      canvasStage: 'overview'
-    };
+    // Leave the current model in place. This runs inside withPersist, so
+    // clearing here would save an empty document and skip render.
     return { ok: false, reason: result.reason };
   }
   const normalized = result.state;
