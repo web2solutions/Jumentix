@@ -682,8 +682,10 @@ export function createMonitoringController(dom, options = {}) {
   }
 
   function connect() {
-    if (state.ws) {
-      try { state.ws.close(); } catch (_error) { /* ignore */ }
+    const previous = state.ws;
+    state.ws = null;
+    if (previous) {
+      try { previous.close(); } catch (_error) { /* ignore */ }
     }
     setConn('connecting', 'warn');
     const socket = new WebSocket(wsUrl());
@@ -693,6 +695,9 @@ export function createMonitoringController(dom, options = {}) {
       subscribe();
     });
     socket.addEventListener('close', () => {
+      // A socket replaced by a newer connect() must not schedule another
+      // connect. That close is the replacement, not a drop.
+      if (state.ws !== socket) return;
       setConn('disconnected', 'error');
       if (state.active) {
         setTimeout(connect, 1500);

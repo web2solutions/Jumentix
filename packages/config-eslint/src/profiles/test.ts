@@ -115,6 +115,12 @@ export function test(options: TestProfileOptions = {}): FlatConfig[] {
   const cypressMochaBlock: FlatConfig = {
     name: 'jumentix/test-cypress-mocha',
     files: cypressFiles,
+    // jest/* rules below are turned off, but ESLint 9 still requires the
+    // plugin to be registered for every file the rules are configured on.
+    // JEST_FILES does not include Cypress .js.
+    plugins: {
+      jest
+    },
     languageOptions: {
       globals: {
         ...globals.browser,
