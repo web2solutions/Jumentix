@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "597ede03e636dfd1439f733632ee00b254014896",
+  "sourceCommit": "88f5b8d93aa1268bbbd6f95029daef8621f62464",
   "exclusions": [
     "**/.agents/**",
     "**/.claude/**",
@@ -156,7 +156,7 @@
       "source": "apps/backend-template/documentation/guides/CREATING-REST-API-WITH-JUMENTIX.pt-BR.md"
     },
     "backend/package.json": {
-      "sha256": "5ca12551993a1caebbb6ef4fd6879b7b966932c4a8143e852f9b0f50db9f9a9e",
+      "sha256": "bed12386be5555026427f9f3138fc62d7ea40cd183ff4e1af7ade885e0d9ab62",
       "source": "apps/backend-template/package.json"
     },
     "backend/scripts/purge-tombstones.js": {
@@ -3648,7 +3648,7 @@
       "source": "apps/frontend/index.html"
     },
     "frontend/package.json": {
-      "sha256": "c2f4a20fe27b0fa48f913c92c3523b1d6199a1381f2e1beff140e4b527747353",
+      "sha256": "4fcca8128775efa7b213b8d2fad77a4a8396b6c085da1ac95f537515b5fe27e2",
       "source": "apps/frontend/package.json"
     },
     "frontend/public/android-icon-144x144.png": {
