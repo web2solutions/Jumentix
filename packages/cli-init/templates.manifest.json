@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "9bb6f1e3856fbd0b15b496eb0bda25dc899ad515",
+  "sourceCommit": "702d7c4ab0e093eb272e4c7d9bacdaad68ada753",
   "exclusions": [
     "**/.agents/**",
     "**/.claude/**",
@@ -32,14 +32,14 @@
     "@jumentix/cana": "0.1.2",
     "@jumentix/cana-react": "0.1.2",
     "@jumentix/cana-vue": "0.1.0",
-    "@jumentix/cli-init": "0.0.8",
+    "@jumentix/cli-init": "0.0.9",
     "@jumentix/database-client-factory": "0.1.0",
     "@jumentix/dead-letter-queue": "0.1.0",
     "@jumentix/designer-core": "0.1.0",
     "@jumentix/external-db-repositories": "0.1.0",
     "@jumentix/external-persistence-core": "0.1.0",
     "@jumentix/external-store-proxy": "0.1.0",
-    "@jumentix/key-value-storage": "0.0.0",
+    "@jumentix/key-value-storage": "0.0.1",
     "@jumentix/message-mediator": "0.0.0",
     "@jumentix/mutex-service": "0.1.0",
     "@jumentix/persistence-contracts": "0.1.0",
@@ -156,7 +156,7 @@
       "source": "apps/backend-template/documentation/guides/CREATING-REST-API-WITH-JUMENTIX.pt-BR.md"
     },
     "backend/package.json": {
-      "sha256": "8b281079eab3e16a3b5b6293441562e61a9e270803544fdd9d20182f599f5769",
+      "sha256": "5ca12551993a1caebbb6ef4fd6879b7b966932c4a8143e852f9b0f50db9f9a9e",
       "source": "apps/backend-template/package.json"
     },
     "backend/scripts/purge-tombstones.js": {
@@ -3648,7 +3648,7 @@
       "source": "apps/frontend/index.html"
     },
     "frontend/package.json": {
-      "sha256": "3f516674df74c9f668be85b419950e8982f7d3bb1222fd3dc18082958e99bd79",
+      "sha256": "c2f4a20fe27b0fa48f913c92c3523b1d6199a1381f2e1beff140e4b527747353",
       "source": "apps/frontend/package.json"
     },
     "frontend/public/android-icon-144x144.png": {
