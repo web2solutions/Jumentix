@@ -204,7 +204,7 @@ jobs:
             # 404s the deb (dev job 11402 on 702d7c4a, and job 11341).
             # The updates pocket has a servable python3-venv. Pin the
             # security pocket below every other candidate for this job.
-            printf 'Package: *\nPin: release n=noble-security\nPin-Priority: -1\n' \
+            printf 'Package: *\nPin: release a=noble-security\nPin-Priority: -1\n' \
               | sudo tee /etc/apt/preferences.d/no-noble-security >/dev/null
             if ! sudo apt-get install -y python3-venv; then
               sudo rm -rf /var/lib/apt/lists/*
