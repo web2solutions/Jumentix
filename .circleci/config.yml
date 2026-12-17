@@ -200,7 +200,14 @@ jobs:
           name: Install Python virtualenv support
           command: |
             sudo apt-get update
-            sudo apt-get install -y python3-venv
+            # noble-security has advertised python3.12 3.12.3-1ubuntu0.19 and
+            # then 404'd the .deb (dev pipeline on 7f8e5466, job 11341). The
+            # virtualenv packages noble-updates serves are enough for Semgrep.
+            if ! sudo apt-get install -y python3-venv; then
+              sudo rm -rf /var/lib/apt/lists/*
+              sudo apt-get update
+              sudo apt-get install -y -t noble-updates python3-venv python3.12-venv
+            fi
       - run:
           name: Install pinned review tools
           command: ci-cd/install-pinned-review-tools.sh "$HOME/review-tools"
