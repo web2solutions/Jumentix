@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "702d7c4ab0e093eb272e4c7d9bacdaad68ada753",
+  "sourceCommit": "597ede03e636dfd1439f733632ee00b254014896",
   "exclusions": [
     "**/.agents/**",
     "**/.claude/**",
