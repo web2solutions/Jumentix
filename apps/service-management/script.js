@@ -593,6 +593,10 @@ const smApp = new ServiceManagementApp({
       // frame after paint so clientWidth/Height are real.
       scheduleDomainDesignerCanvasFrame();
     }
+    if (tab === 'code-workspace') {
+      renderCodeWorkspace();
+      ensureMonacoWorkspaceEditor();
+    }
     if (tab !== 'monitoring') return;
     const environment = dom.pm2MetricsEnvironmentSelect?.value || 'dev';
     if (dom.pm2MonitoringCommand) {
@@ -3704,29 +3708,11 @@ function syncDeploymentEditStateAfterRemoval(removedIndex) {
   }
 }
 
-function setActiveDesignerTab(tab) {
-  tabs.setActiveTab(tab);
-}
-
 function wireEvents() {
-  if (dom.tabArchitectureBtn) dom.tabArchitectureBtn.onclick = () => setActiveDesignerTab('architecture');
-  if (dom.tabDomainDesignerBtn) dom.tabDomainDesignerBtn.onclick = () => setActiveDesignerTab('domain-designer');
-  if (dom.tabInterfaceDesignerBtn) dom.tabInterfaceDesignerBtn.onclick = () => setActiveDesignerTab('interface-designer');
-  if (dom.tabServiceConfigBtn) dom.tabServiceConfigBtn.onclick = () => setActiveDesignerTab('service-config');
-  if (dom.tabDeployManagementBtn) dom.tabDeployManagementBtn.onclick = () => setActiveDesignerTab('deploy-management');
-  if (dom.tabMonitoringBtn) {
-    dom.tabMonitoringBtn.onclick = () => setActiveDesignerTab('monitoring');
-  }
-  if (dom.tabOpenapiBtn) {
-    dom.tabOpenapiBtn.onclick = () => setActiveDesignerTab('openapi');
-  }
-  if (dom.tabCodeWorkspaceBtn) {
-    dom.tabCodeWorkspaceBtn.onclick = () => {
-      setActiveDesignerTab('code-workspace');
-      renderCodeWorkspace();
-      ensureMonacoWorkspaceEditor();
-    };
-  }
+  // TabHost.register already listens for click and calls setActiveTab.
+  // A second onclick ran that path again. Monitoring then called start()
+  // twice: the first socket's close handler saw the tab still active and
+  // kept reconnecting. Code workspace paint lives in afterTabChange.
 
   if (dom.codeWorkspaceEditor) {
     dom.codeWorkspaceEditor.oninput = () => updateActiveCodeWorkspaceFileContent(dom.codeWorkspaceEditor.value);
